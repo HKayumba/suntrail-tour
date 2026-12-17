@@ -1,0 +1,16 @@
+.next/
+node_modules/
+dev-server*.log
+next-start*.log
+Suntrail Web 2026/
+
+# Environment variables
+.env
+.env.local
+
+# Sentry Config File
+.env.sentry-build-plugin
+
+.env
+.env*.local
+*.db
