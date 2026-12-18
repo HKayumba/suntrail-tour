@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Resend } from "resend";
+import { getResend } from "@/lib/resend";
 import { z } from "zod";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 // While in development (domain not yet verified with Resend), all mail must
 // be sent from this address, and can only be delivered to the email address
@@ -37,6 +36,7 @@ const flexibilityLabels: Record<string, string> = {
 
 export async function POST(req: NextRequest) {
   try {
+    const resend = getResend();
     const body = await req.json();
 
     const parsed = availabilitySchema.safeParse(body);
